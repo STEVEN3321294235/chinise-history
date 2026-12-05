@@ -1,0 +1,6 @@
+{
+  "name": "華夏史鑑 — 中國歷史互動問答與錦囊挑戰",
+  "description": "結合基礎選擇題、進階挑戰題、自製雙層錦囊提示與朝代年表溫習室的中國歷史互動學習平台。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

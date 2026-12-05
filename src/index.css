@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "DotGothic16", "Noto Sans TC", monospace;
+  --font-arcade: "Press Start 2P", "DotGothic16", monospace;
+  --font-sans: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-pixel {
+    font-family: var(--font-pixel);
+    text-wrap: balance;
+  }
+
+  .font-arcade {
+    font-family: var(--font-arcade);
+  }
+
+  button, a, input {
+    outline-color: #D93829;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Crisp retro RPG panels & buttons (no blurry AI shadows) */
+.pixel-box {
+  background-color: #FFFDF5;
+  border: 3px solid #1E1B18;
+  box-shadow: 4px 4px 0px #1E1B18;
+}
+
+.pixel-box-dark {
+  background-color: #2B2533;
+  border: 3px solid #141118;
+  box-shadow: 4px 4px 0px #141118;
+}
+
+.pixel-btn {
+  border: 3px solid #1E1B18;
+  box-shadow: 3px 3px 0px #1E1B18;
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #1E1B18;
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #1E1B18;
+}
+
+@keyframes pixel-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes pixel-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-pixel-bob {
+  animation: pixel-bob 0.8s steps(2, end) infinite;
+}
+
+.animate-pixel-float {
+  animation: pixel-float 1.1s steps(2, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pixel-bob,
+  .animate-pixel-float {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
